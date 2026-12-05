@@ -316,8 +316,12 @@ Workflow hygiene baked into the shims/reusables: top-level
 - Dependabot: weekly grouped patch/minor with 7-day cooldown, over direct
   *and* transitive dependencies (`allow: dependency-type: all`; the default
   only tracks what pyproject.toml names, so lock-only pins rot until an
-  advisory or an upstream floor forces them). **Everything Dependabot opens
-  is eligible to auto-merge; CI decides whether it lands.**
+  advisory or an upstream floor forces them). `versioning-strategy:
+  increase-if-necessary` keeps declared floors in place: Dependabot updates
+  the lock and widens a requirement only when the new release falls outside
+  it, so floors move when the lower-bounds job says they must, not weekly.
+  **Everything Dependabot opens is eligible to auto-merge; CI decides whether
+  it lands.**
   The sweep merges only when every check is terminal and none failed.
   - This used to hold Python majors for a human, and — because grouped security
     PRs report the group name rather than `minor-and-patch` — held major
