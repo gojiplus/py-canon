@@ -9,6 +9,14 @@ not a release of its own.
 
 ## [Unreleased]
 
+### Changed
+
+- Dependabot (template and py-canon's own): `versioning-strategy:
+  increase-if-necessary`, so weekly updates move `uv.lock` and leave declared
+  floors alone unless a new release falls outside them. The default had
+  raised runtime floors to the newest release (finite-sample/simcheck#42,
+  gojiplus/sortition#35), breaking the lower-bounds job downstream.
+
 ## [1.7.0] - 2026-11-26
 
 ### Changed
