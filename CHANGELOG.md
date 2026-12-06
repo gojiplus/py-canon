@@ -11,6 +11,10 @@ not a release of its own.
 
 ### Changed
 
+- The reusable CI's lint job fails when a public caller is not listed in
+  `FLEET`. Ten repos (queue-shift, batchlane, sortition, anekanta and others)
+  ran canon CI unlisted, outside fleet health and propagation, and several
+  kept Python floors below the standard unnoticed. They are now listed.
 - Dependabot (template and py-canon's own): `versioning-strategy:
   increase-if-necessary`, so weekly updates move `uv.lock` and leave declared
   floors alone unless a new release falls outside them. The default had

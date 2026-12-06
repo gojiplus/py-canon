@@ -3,6 +3,7 @@ appeler/ethnicolr2
 appeler/instate
 appeler/naamkaran
 appeler/naampy
+appeler/nom-de-broom
 appeler/outkast
 appeler/parsernaam
 appeler/pranaam
@@ -18,6 +19,7 @@ finite-sample/onlinerake
 finite-sample/optimal-classification-cutoffs
 finite-sample/preclink
 finite-sample/pyppur
+finite-sample/queue-shift
 finite-sample/randaba
 finite-sample/rank-preserving-calibration
 finite-sample/rmcp
@@ -26,14 +28,18 @@ finite-sample/simcheck
 finite-sample/stable-cart
 finite-sample/stagecoachml
 finite-sample/streamcal
+finite-sample/tf-inference
 finite-sample/winference
 geosensing/geoestimate
+geosensing/streetaqi
+gojiplus/batchlane
 gojiplus/devclean
 gojiplus/diversion
 gojiplus/get-weather-data
 gojiplus/gringotts
 gojiplus/layoutlens
 gojiplus/lost-years
+gojiplus/museclient
 gojiplus/paper_voice
 gojiplus/preen
 gojiplus/py-canon
@@ -41,6 +47,7 @@ gojiplus/reporoulette
 gojiplus/rowvoi
 gojiplus/sharepack
 gojiplus/slosizer
+gojiplus/sortition
 gojiplus/statqa
 gojiplus/storecheck
 gojiplus/uijudge-bench
@@ -51,7 +58,10 @@ in-rolls/upnaam
 notnews/covered
 notnews/notnews
 outside-edge/python-espncricinfo
+recite/anekanta
+recite/milaan
 recite/pip-fund
 recite/softverse
+themains/govdomains
 themains/know-your-ip
 themains/piedomains
