@@ -67,6 +67,29 @@ jobs:
           # A depth-1 clone has neither, and the check passes with a note.
           fetch-depth: 0
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - name: Listed in py-canon's FLEET
+        # FLEET drives fleet health, fleet-propagate, ruleset alignment and
+        # Dependabot settings. A repo that calls this workflow without being
+        # listed gets none of them, and nothing said so: queue-shift,
+        # batchlane, pyppann and others ran canon CI unlisted, and their
+        # Python floors drifted below the standard unseen. Read from main,
+        # not this workflow's ref: membership is current data, not code.
+        # Private repos are exempt: FLEET is public, and fleet-health's
+        # token could not read their runs anyway.
+        env:
+          REPO: ${{ github.repository }}
+          PRIVATE: ${{ github.event.repository.private }}
+          FLEET_URL: https://raw.githubusercontent.com/gojiplus/py-canon/main/FLEET
+        run: |
+          if [ "$PRIVATE" = "true" ]; then
+            echo "::notice::Private repository; FLEET is public, so membership is not checked."
+            exit 0
+          fi
+          fleet=$(curl -fsSL --retry 3 --retry-all-errors "$FLEET_URL")
+          if ! printf '%s\n' "$fleet" | sed -e 's/#.*//' -e 's/[[:space:]]*$//' | grep -qixF -- "$REPO"; then
+            echo "::error::$REPO calls py-canon's reusable CI but is not listed in FLEET (https://github.com/gojiplus/py-canon/blob/main/FLEET). Add it there, so fleet health, propagation and rulesets cover it."
+            exit 1
+          fi
       - name: Use the package's minimum Python
         # uv uses the runner's own Python (3.12) only when it satisfies
         # requires-python; otherwise it downloads the newest release, which can be

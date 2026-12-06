@@ -396,7 +396,9 @@ violations, invalid runtime assets, docstring gaps, dead links, CI-matrix
 mismatch, duplicated code, British spellings.
 
 An entry in `FLEET` means py-canon monitors the repository. It does not mean
-the repository has adopted the standard. Adoption means the repository records
+the repository has adopted the standard. The converse is enforced: a public
+repository that calls the reusable CI must be listed, and the lint job fails
+until it is. Private repositories are exempt, since `FLEET` is public. Adoption means the repository records
 Copier answers, uses the shared workflow and Sphinx layers, and passes
 `preen check --strict`. The inventory must report those facts separately so a
 listed but unmigrated package is never presented as conforming.

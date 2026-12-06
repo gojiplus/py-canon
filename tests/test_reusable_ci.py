@@ -708,3 +708,81 @@ def test_floor_tests_find_commands_installed_in_the_environment(tmp_path):
         },
         check=True,
     )
+
+
+def _fleet_step_script() -> str:
+    jobs = yaml.safe_load(WORKFLOW.read_text())["jobs"]
+    step = next(
+        s
+        for s in jobs["lint"]["steps"]
+        if s.get("name") == "Listed in py-canon's FLEET"
+    )
+    return step["run"]
+
+
+def _run_fleet_step(
+    repo: str, fleet_url: str, private: str = "false"
+) -> subprocess.CompletedProcess:
+    bash = shutil.which("bash")
+    assert bash, "bash is required to run the workflow step"
+    env = {**os.environ, "REPO": repo, "FLEET_URL": fleet_url, "PRIVATE": private}
+    return subprocess.run(  # noqa: S603 - the script is this repo's own workflow.
+        [bash, "-eo", "pipefail", "-c", _fleet_step_script()],
+        check=False,
+        capture_output=True,
+        text=True,
+        env=env,
+    )
+
+
+def _membership(tmp_path: Path, repo: str, fleet: str) -> subprocess.CompletedProcess:
+    listing = tmp_path / "FLEET"
+    listing.write_text(fleet)
+    return _run_fleet_step(repo, listing.as_uri())
+
+
+FLEET_SAMPLE = """# comment line
+appeler/naampy
+gojiplus/sortition  # trailing note
+# finite-sample/queue-shift
+"""
+
+
+@pytest.mark.parametrize(
+    "repo", ["appeler/naampy", "gojiplus/sortition", "Appeler/NaamPy"]
+)
+def test_a_listed_caller_passes_the_fleet_check(tmp_path: Path, repo: str) -> None:
+    """Listed repos pass, trailing comments and GitHub's case-insensitivity too."""
+    result = _membership(tmp_path, repo, FLEET_SAMPLE)
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
+@pytest.mark.parametrize(
+    "repo", ["finite-sample/queue-shift", "gojiplus/batchlane", "appeler/naam"]
+)
+def test_an_unlisted_caller_fails_the_fleet_check(tmp_path: Path, repo: str) -> None:
+    """A commented-out entry or a name prefix is not membership."""
+    result = _membership(tmp_path, repo, FLEET_SAMPLE)
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert f"::error::{repo} calls py-canon's reusable CI" in result.stdout
+
+
+def test_an_unreadable_fleet_fails_closed(tmp_path: Path) -> None:
+    """If FLEET cannot be read, membership is unknown, not granted."""
+    result = _run_fleet_step("appeler/naampy", (tmp_path / "missing").as_uri())
+    assert result.returncode != 0
+
+
+def test_a_private_caller_is_not_asked_to_list_itself(tmp_path: Path) -> None:
+    """FLEET is public; listing a private repo would publish its name."""
+    result = _run_fleet_step(
+        "in-rolls/private-thing", (tmp_path / "missing").as_uri(), private="true"
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "::notice::Private repository" in result.stdout
+
+
+def test_py_canon_lists_itself() -> None:
+    """py-canon's own CI calls the reusable workflow, so it must be in FLEET."""
+    fleet = (Path(__file__).parents[1] / "FLEET").read_text().splitlines()
+    assert "gojiplus/py-canon" in {line.split("#")[0].strip() for line in fleet}

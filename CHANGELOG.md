@@ -11,6 +11,10 @@ not a release of its own.
 
 ### Changed
 
+- The reusable CI's lint job fails when a public caller is not listed in
+  `FLEET`. Ten repos (queue-shift, batchlane, sortition, anekanta and others)
+  ran canon CI unlisted, outside fleet health and propagation, and several
+  kept Python floors below the standard unnoticed. They are now listed.
 - Fleet CI runs preen 0.12.0 (was 0.11.0). Links answering HTTP 502, 503 or
   504 are reported as informational instead of failing `--strict`; transient
   GitHub 503s had been failing `ci / lint` on unrelated PRs. preen's
