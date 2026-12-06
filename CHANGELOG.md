@@ -11,6 +11,10 @@ not a release of its own.
 
 ### Changed
 
+- Fleet CI runs preen 0.13.0. `python-floor` now fails `ci / lint` for any
+  repo below `>=3.13` (it was opt-in, and no repo had opted in), and
+  `workflows` fails a `ci.yml` caller without a `workflow_dispatch` trigger,
+  which the auto-merge sweep needs to run CI after it merges.
 - The reusable CI's lint job fails when a public caller is not listed in
   `FLEET`. Ten repos (queue-shift, batchlane, sortition, anekanta and others)
   ran canon CI unlisted, outside fleet health and propagation, and several

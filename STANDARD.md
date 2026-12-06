@@ -140,7 +140,8 @@ require successful candidate CI before exposing a revision to consumers.
 
 ## Python support
 
-- `requires-python = ">=3.13"`, **no upper bound**.
+- `requires-python = ">=3.13"`, **no upper bound**. Enforced: preen's
+  `python-floor` check fails `ci / lint` below it.
 - CI tests the floor and the ceiling (3.13 and 3.14 today).
 - The floor advances roughly yearly (SPEC-0 spirit); advancing it is a change
   to this document + the template.
