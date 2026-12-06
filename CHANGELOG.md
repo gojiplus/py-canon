@@ -15,6 +15,10 @@ not a release of its own.
   `FLEET`. Ten repos (queue-shift, batchlane, sortition, anekanta and others)
   ran canon CI unlisted, outside fleet health and propagation, and several
   kept Python floors below the standard unnoticed. They are now listed.
+- Fleet CI runs preen 0.12.0 (was 0.11.0). Links answering HTTP 502, 503 or
+  504 are reported as informational instead of failing `--strict`; transient
+  GitHub 503s had been failing `ci / lint` on unrelated PRs. preen's
+  `codespell` and `pydoclint` now run the copies installed with it.
 - Dependabot (template and py-canon's own): `versioning-strategy:
   increase-if-necessary`, so weekly updates move `uv.lock` and leave declared
   floors alone unless a new release falls outside them. The default had
