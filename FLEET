@@ -32,6 +32,7 @@ finite-sample/tf-inference
 finite-sample/winference
 geosensing/geoestimate
 geosensing/streetaqi
+geosensing/venue-sampling
 gojiplus/batchlane
 gojiplus/devclean
 gojiplus/diversion
