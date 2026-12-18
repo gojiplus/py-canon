@@ -17,6 +17,9 @@ not a release of its own.
   text. A repo whose `[project.urls]` names a Documentation URL also gets a
   `sitemap.xml` (`sphinx-sitemap`) and canonical page addresses.
 - The home page's title is `name: description`, not the bare package name.
+- New packages start with Issues and Changelog links, a Development Status
+  classifier, and an empty `keywords` list to fill in, so PyPI shows the links
+  and search has keywords to rank on.
 
 ### Changed
 
