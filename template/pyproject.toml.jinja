@@ -7,7 +7,11 @@ license-files = ["LICENSE"]
 authors = [{ name = "{{ author_name }}"{% if author_email %}, email = "{{ author_email }}"{% endif %} }]
 requires-python = ">=3.13"
 version = "0.1.0"
+# PyPI search ranks on the summary and keywords, and filters by classifier;
+# preen's discoverability check asks for 3+ keywords and a Topic classifier.
+keywords = []
 classifiers = [
+    "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
 ]
@@ -17,6 +21,8 @@ dependencies = []
 Homepage = "https://github.com/{{ org }}/{{ project_name }}"
 Documentation = "https://{{ org }}.github.io/{{ project_name }}/"
 Repository = "https://github.com/{{ org }}/{{ project_name }}"
+Issues = "https://github.com/{{ org }}/{{ project_name }}/issues"
+Changelog = "https://github.com/{{ org }}/{{ project_name }}/blob/main/CHANGELOG.md"
 {% if needs_cli %}
 [project.scripts]
 {{ project_name }} = "{{ package_name }}.cli:main"
