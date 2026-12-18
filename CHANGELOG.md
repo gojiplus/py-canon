@@ -9,6 +9,8 @@ not a release of its own.
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-18
+
 ### Added
 
 - Fleet docs sites can be found by search engines. Each page gets a meta
@@ -23,6 +25,10 @@ not a release of its own.
 
 ### Changed
 
+- Fleet CI runs preen 0.14.0, which adds `discoverability`: `ci / lint`
+  fails a package with no description, fewer than 3 keywords, no Topic
+  classifier, no Issues link, or no Documentation link while it has a `docs/`
+  directory. All 68 FLEET repos pass it on main.
 - Fleet CI runs preen 0.13.0. `python-floor` now fails `ci / lint` for any
   repo below `>=3.13` (it was opt-in, and no repo had opted in), and
   `workflows` fails a `ci.yml` caller without a `workflow_dispatch` trigger,

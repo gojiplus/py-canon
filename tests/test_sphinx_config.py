@@ -120,7 +120,7 @@ def test_docs_without_a_documentation_url_still_build(tmp_path: Path) -> None:
 def test_documentation_url_labels_follow_the_packaging_spec(tmp_path: Path) -> None:
     (tmp_path / "pyproject.toml").write_text(
         '[project]\nname = "x"\nversion = "0.1"\n'
-        '[project.urls]\nHomepage = "https://h.example"\ndocs = "https://d.example/x"\n'
+        '[project.urls]\nHomepage = "https://h.example"\n"Docs!" = "https://d.example/x"\n'
     )
     namespace: dict = {"__file__": str(tmp_path / "conf.py")}
     configure(namespace)
