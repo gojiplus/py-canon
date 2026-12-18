@@ -12,6 +12,7 @@ classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Quality Assurance",
 ]
 dependencies = [
     "packaging>=26.1",
@@ -25,6 +26,8 @@ py-canon-minimums = "py_canon.lower_bounds:main"
 [project.urls]
 Homepage = "https://github.com/gojiplus/py-canon"
 Repository = "https://github.com/gojiplus/py-canon"
+Documentation = "https://github.com/gojiplus/py-canon/tree/main/docs"
+Issues = "https://github.com/gojiplus/py-canon/issues"
 
 [build-system]
 requires = ["uv_build>=0.12.5,<0.14"]
