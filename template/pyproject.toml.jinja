@@ -9,11 +9,12 @@ requires-python = ">=3.13"
 version = "0.1.0"
 # PyPI search ranks on the summary and keywords, and filters by classifier;
 # preen's discoverability check asks for 3+ keywords and a Topic classifier.
-keywords = []
+keywords = {{ keywords | tojson }}
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
+    "{{ topic_classifier }}",
 ]
 dependencies = []
 

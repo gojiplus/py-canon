@@ -20,6 +20,21 @@ description:
   type: str
   help: One-line description
 
+keywords:
+  type: yaml
+  help: >-
+    Three or more search terms a user would type to find this package,
+    as a list, e.g. [survey weights, raking, calibration]
+  validator: >-
+    {% if keywords is string or keywords | length < 3 %}List at least 3 keywords{% endif %}
+
+topic_classifier:
+  type: str
+  help: A Trove "Topic ::" classifier (https://pypi.org/classifiers/)
+  default: "Topic :: Scientific/Engineering"
+  validator: >-
+    {% if not topic_classifier.startswith("Topic :: ") %}Must start with "Topic :: "{% endif %}
+
 author_name:
   type: str
   default: Gaurav Sood

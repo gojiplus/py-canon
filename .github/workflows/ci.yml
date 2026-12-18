@@ -73,7 +73,8 @@ jobs:
           # smoke test into a test of the last release instead of this change.
           uvx copier copy --trust --vcs-ref=HEAD . /tmp/smoke-pkg \
             -d project_name=smoke-pkg -d description="Smoke test package" \
-            -d package_name=smoke_core -d needs_cli=true --defaults
+            -d package_name=smoke_core -d needs_cli=true \
+            -d keywords="[smoke, test, package]" --defaults
       - name: Run the full gate on the generated project
         run: |
           cd /tmp/smoke-pkg
