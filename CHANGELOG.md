@@ -9,6 +9,15 @@ not a release of its own.
 
 ## [Unreleased]
 
+### Added
+
+- Fleet docs sites can be found by search engines. Each page gets a meta
+  description and Open Graph tags (`sphinxext-opengraph`); the home page is
+  described by pyproject's `description` rather than its README badges' alt
+  text. A repo whose `[project.urls]` names a Documentation URL also gets a
+  `sitemap.xml` (`sphinx-sitemap`) and canonical page addresses.
+- The home page's title is `name: description`, not the bare package name.
+
 ### Changed
 
 - Fleet CI runs preen 0.13.0. `python-floor` now fails `ci / lint` for any

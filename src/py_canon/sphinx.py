@@ -14,6 +14,7 @@ on their next docs build after a lock refresh.
 
 from __future__ import annotations
 
+import re
 import tomllib
 from datetime import datetime
 from pathlib import Path
@@ -27,6 +28,19 @@ def _find_pyproject(start: Path) -> Path:
         if pyproject.exists():
             return pyproject
     raise FileNotFoundError(f"No pyproject.toml found above {start}")
+
+
+def _docs_url(meta: dict[str, Any]) -> str | None:
+    """Return the project's documentation URL from ``[project.urls]``.
+
+    Labels are matched as the packaging spec's well-known names: lower-cased
+    with spaces, hyphens and underscores removed, so ``Documentation``,
+    ``docs`` and ``DOCUMENTATION`` all count.
+    """
+    for label, url in meta.get("urls", {}).items():
+        if re.sub(r"[\s_-]", "", label.lower()) in {"documentation", "docs"}:
+            return url if url.endswith("/") else url + "/"
+    return None
 
 
 def configure(
@@ -56,6 +70,8 @@ def configure(
     meta = tomllib.loads(pyproject.read_text())["project"]
 
     project = meta["name"]
+    summary = meta.get("description", "").strip()
+    docs_url = _docs_url(meta)
     authors = ", ".join(a.get("name", "") for a in meta.get("authors", []))
     version = meta.get("version", "")
     if not version:
@@ -85,10 +101,21 @@ def configure(
             "sphinx.ext.doctest",
             "myst_parser",
             "sphinx_copybutton",
+            # Open Graph tags for link previews, and a meta description
+            # taken from each page's opening text, which search engines
+            # show under the result.
+            "sphinxext.opengraph",
+            "py_canon.sphinx_seo",
+            # sitemap.xml needs the site's address, so it is only built when
+            # pyproject declares a Documentation URL (see below).
+            *(["sphinx_sitemap"] if docs_url else []),
         ],
         # Theme
         html_theme="furo",
-        html_title=project,
+        # Furo uses this as the home page's whole <title>, which is what a
+        # search result shows; the bare package name says nothing about it.
+        html_title=f"{project}: {summary}" if summary else project,
+        py_canon_description=summary,
         # Autodoc / autosummary. The shared templates give generated pages
         # short titles ("fsm", not "pkg.fsm") and list a module's public API
         # (its __all__) as summary tables, one page per object.
@@ -110,4 +137,16 @@ def configure(
         },
         exclude_patterns=["_build", "Thumbs.db", ".DS_Store"],
     )
+    if docs_url:
+        namespace.update(
+            html_baseurl=docs_url,
+            ogp_site_url=docs_url,
+            # The default scheme puts the version in every URL
+            # (".../1.2.3/index.html"), which GitHub Pages does not serve.
+            sitemap_url_scheme="{link}",
+        )
+    # Generated preview images need matplotlib and fonts, and would make a
+    # repo's docs build depend on whether its docs group happens to pull in
+    # matplotlib. Link previews use the page title and description instead.
+    namespace["ogp_social_cards"] = {"enable": False}
     namespace.update(overrides)

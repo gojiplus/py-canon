@@ -13,7 +13,11 @@ classifiers = [
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
 ]
-dependencies = ["packaging>=26.1"]
+dependencies = [
+    "packaging>=26.1",
+    "sphinx-sitemap>=2.9.1",
+    "sphinxext-opengraph>=0.13.0",
+]
 
 [project.scripts]
 py-canon-minimums = "py_canon.lower_bounds:main"
