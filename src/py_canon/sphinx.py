@@ -14,6 +14,7 @@ on their next docs build after a lock refresh.
 
 from __future__ import annotations
 
+import re
 import string
 import tomllib
 from datetime import datetime
@@ -47,6 +48,54 @@ def _docs_url(meta: dict[str, Any]) -> str | None:
     return None
 
 
+TITLE_START = "<!-- py-canon:title:start -->"
+TITLE_END = "<!-- py-canon:title:end -->"
+_LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
+
+
+def _marked_title(readme: Path) -> str | None:
+    """Return the docs title the README marks, or None when it marks none.
+
+    The author opts in by wrapping one line, usually the README's H1, in
+    ``TITLE_START`` and ``TITLE_END`` comments, the convention gojiplus/adjacent
+    uses for the section it manages. GitHub hides the comments. Heading marks,
+    link targets, emphasis and code ticks are dropped so the title reads as
+    plain text.
+
+    Raises:
+        ValueError: A marker is missing, repeated or reversed, or the marked
+            section is not one non-blank line.
+    """
+    if not readme.is_file():
+        return None
+    text = readme.read_text(encoding="utf-8")
+    starts, ends = text.count(TITLE_START), text.count(TITLE_END)
+    if starts == ends == 0:
+        return None
+    if starts != 1 or ends != 1:
+        raise ValueError(
+            f"{readme} needs exactly one {TITLE_START} and one {TITLE_END}; "
+            f"found {starts} and {ends}"
+        )
+    begin, end = text.index(TITLE_START), text.index(TITLE_END)
+    if end < begin:
+        raise ValueError(f"{readme}: {TITLE_END} comes before {TITLE_START}")
+    lines = [
+        line.strip()
+        for line in text[begin + len(TITLE_START) : end].splitlines()
+        if line.strip()
+    ]
+    if len(lines) != 1:
+        raise ValueError(
+            f"{readme}: the marked title must be one non-blank line; found {len(lines)}"
+        )
+    title = _LINK.sub(r"\1", lines[0].lstrip("#"))
+    title = " ".join(title.replace("`", "").replace("*", "").split())
+    if not title:
+        raise ValueError(f"{readme}: the marked title is empty")
+    return title
+
+
 def configure(
     namespace: dict[str, Any],
     *,
@@ -76,6 +125,10 @@ def configure(
     project = meta["name"]
     summary = meta.get("description", "").strip()
     docs_url = _docs_url(meta)
+    readme = meta.get("readme", "README.md")
+    if isinstance(readme, dict):
+        readme = readme.get("file", "README.md")
+    marked_title = _marked_title(pyproject.parent / readme)
     authors = ", ".join(a.get("name", "") for a in meta.get("authors", []))
     version = meta.get("version", "")
     if not version:
@@ -118,7 +171,9 @@ def configure(
         html_theme="furo",
         # Furo uses this as the home page's whole <title>, which is what a
         # search result shows; the bare package name says nothing about it.
-        html_title=f"{project}: {summary}" if summary else project,
+        # A title the README marks wins: `name: summary` runs past the ~60
+        # characters a search result shows when the summary is long.
+        html_title=marked_title or (f"{project}: {summary}" if summary else project),
         py_canon_description=summary,
         # Autodoc / autosummary. The shared templates give generated pages
         # short titles ("fsm", not "pkg.fsm") and list a module's public API

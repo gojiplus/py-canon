@@ -9,6 +9,16 @@ not a release of its own.
 
 ## [Unreleased]
 
+### Added
+
+- A README can name its docs site's title. Wrap one line, usually the H1, in
+  `<!-- py-canon:title:start -->` and `<!-- py-canon:title:end -->`, the
+  marker style gojiplus/adjacent uses; the docs home page's `<title>` is that
+  line in plain text. Without the markers the title stays `name: summary`,
+  which runs past the ~60 characters a search result shows when the summary
+  is long. A missing, repeated or reversed marker, or a marked section that
+  is not one non-blank line, fails the docs build.
+
 ## [1.8.0] - 2026-12-18
 
 ### Added
