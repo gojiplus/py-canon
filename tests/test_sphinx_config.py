@@ -197,3 +197,30 @@ def test_malformed_markers_stop_the_build(
 ) -> None:
     with pytest.raises(ValueError, match=message):
         _title(tmp_path, readme)
+
+
+def test_an_rst_home_page_without_metadata_builds(tmp_path: Path) -> None:
+    # Sphinx hands the page-context handler meta=None for such a page;
+    # naamkaran's and fewlab's docs builds crashed on it.
+    import subprocess
+    import sys
+
+    (tmp_path / "pyproject.toml").write_text(
+        '[project]\nname = "demo"\nversion = "0.1"\ndescription = "Summary"\n'
+    )
+    docs = tmp_path / "docs"
+    docs.mkdir()
+    (docs / "conf.py").write_text(
+        "from py_canon.sphinx import configure\n\nconfigure(globals())\n"
+    )
+    (docs / "index.rst").write_text("Demo\n====\n\nText.\n")
+    site = tmp_path / "_site"
+    result = subprocess.run(  # noqa: S603 - fixed argv, test-controlled paths
+        [sys.executable, "-m", "sphinx", "-W", "-b", "html", str(docs), str(site)],
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stderr
+    home = (site / "index.html").read_text()
+    assert '<meta name="description" content="Summary" />' in home
+    assert 'property="og:description" content="Summary"' in home

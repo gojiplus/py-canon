@@ -9,6 +9,15 @@ not a release of its own.
 
 ## [Unreleased]
 
+## [1.9.1] - 2026-12-18
+
+### Fixed
+
+- A docs build whose home page has no Sphinx metadata entry (naamkaran's and
+  fewlab's `index.rst`, for example) crashed in the home-page description
+  handler: Sphinx passes `meta=None`, which `setdefault` kept. The handler now
+  replaces a missing or `None` meta table.
+
 ## [1.9.0] - 2026-12-18
 
 ### Added
