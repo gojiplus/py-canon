@@ -27,8 +27,9 @@ def _describe_home_page(
     if not summary or pagename != app.config.root_doc:
         return
     # sphinxext.opengraph copies og:* page fields over its own tags, and adds no
-    # meta description when the page already has one.
-    context.setdefault("meta", {})["og:description"] = summary
+    # meta description when the page already has one. Sphinx passes meta=None
+    # for a page with no metadata entry, which setdefault would keep.
+    context["meta"] = {**(context.get("meta") or {}), "og:description": summary}
     context["metatags"] = (
         context.get("metatags", "")
         + f'<meta name="description" content="{html.escape(summary)}" />\n'
