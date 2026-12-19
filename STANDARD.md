@@ -283,6 +283,11 @@ Workflow hygiene baked into the shims/reusables: top-level
   copybutton. Configuration comes from `py_canon.sphinx.configure()` — a repo's
   `docs/conf.py` is ~2 lines.
 - Version and metadata are read from `pyproject.toml`; never hardcoded.
+- The home page's `<title>` is `name: summary` unless the README marks one
+  line, usually its H1, between `<!-- py-canon:title:start -->` and
+  `<!-- py-canon:title:end -->`. Mark one when `name: summary` is longer
+  than about 60 characters, where a search result cuts it off. A malformed
+  marker pair fails the docs build.
 - When docs need a newer Python than the package, declare that floor in
   `[tool.uv.dependency-groups]`, for example
   `docs = { requires-python = ">=3.12" }`, and refresh the lock. A marker on

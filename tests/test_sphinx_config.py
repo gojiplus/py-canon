@@ -2,7 +2,9 @@
 
 from pathlib import Path
 
-from py_canon.sphinx import configure
+import pytest
+
+from py_canon.sphinx import TITLE_END, TITLE_START, configure
 
 
 def test_configure_populates_namespace(tmp_path: Path) -> None:
@@ -126,3 +128,72 @@ def test_documentation_url_labels_follow_the_packaging_spec(tmp_path: Path) -> N
     configure(namespace)
     assert namespace["html_baseurl"] == "https://d.example/x/"
     assert "sphinx_sitemap" in namespace["extensions"]
+
+
+LONG = (
+    '[project]\nname = "calibre"\nversion = "0.1.0"\n'
+    'description = "Calibrate classifier probabilities in Python without '
+    'collapsing distinct scores into ties"\n'
+)
+
+
+def _title(tmp_path: Path, readme: str, pyproject: str = LONG) -> str:
+    (tmp_path / "pyproject.toml").write_text(pyproject)
+    (tmp_path / "README.md").write_text(readme)
+    namespace: dict = {"__file__": str(tmp_path / "docs" / "conf.py")}
+    configure(namespace)
+    return namespace["html_title"]
+
+
+def test_a_readme_marked_title_names_the_docs(tmp_path: Path) -> None:
+    readme = (
+        f"{TITLE_START}\n"
+        "# calibre: probability calibration without **flattening** your `scores`\n"
+        f"{TITLE_END}\n\nBody.\n"
+    )
+    assert _title(tmp_path, readme) == (
+        "calibre: probability calibration without flattening your scores"
+    )
+
+
+def test_marked_title_drops_link_targets(tmp_path: Path) -> None:
+    readme = f"{TITLE_START}\n# [calibre](https://x.example): scores\n{TITLE_END}\n"
+    assert _title(tmp_path, readme) == "calibre: scores"
+
+
+def test_an_unmarked_readme_keeps_name_and_summary(tmp_path: Path) -> None:
+    title = _title(tmp_path, "# calibre: short\n\nBody.\n")
+    assert title == (
+        "calibre: Calibrate classifier probabilities in Python without "
+        "collapsing distinct scores into ties"
+    )
+
+
+def test_the_readme_named_in_pyproject_is_read(tmp_path: Path) -> None:
+    (tmp_path / "README.rst").write_text("")
+    (tmp_path / "docs.md").write_text(f"{TITLE_START}\n# Named\n{TITLE_END}\n")
+    pyproject = LONG + 'readme = { file = "docs.md", content-type = "text/markdown" }\n'
+    assert _title(tmp_path, "# ignored\n", pyproject) == "Named"
+
+
+@pytest.mark.parametrize(
+    ("readme", "message"),
+    [
+        (f"{TITLE_START}\n# a\n", "exactly one"),
+        (f"# a\n{TITLE_END}\n", "exactly one"),
+        (
+            f"{TITLE_START}\n# a\n{TITLE_END}\n{TITLE_START}\n# b\n{TITLE_END}\n",
+            "exactly one",
+        ),
+        (f"{TITLE_END}\n# a\n{TITLE_START}\n", "comes before"),
+        (f"{TITLE_START}\n# a\n# b\n{TITLE_END}\n", "one non-blank line"),
+        (f"{TITLE_START}\n\n{TITLE_END}\n", "one non-blank line"),
+        (f"{TITLE_START}\n# **\n{TITLE_END}\n", "empty"),
+    ],
+    ids=["no-end", "no-start", "repeated", "reversed", "two-lines", "blank", "empty"],
+)
+def test_malformed_markers_stop_the_build(
+    tmp_path: Path, readme: str, message: str
+) -> None:
+    with pytest.raises(ValueError, match=message):
+        _title(tmp_path, readme)
