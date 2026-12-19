@@ -9,6 +9,8 @@ not a release of its own.
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-18
+
 ### Added
 
 - A README can name its docs site's title. Wrap one line, usually the H1, in
