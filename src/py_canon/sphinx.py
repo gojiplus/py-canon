@@ -14,7 +14,7 @@ on their next docs build after a lock refresh.
 
 from __future__ import annotations
 
-import re
+import string
 import tomllib
 from datetime import datetime
 from pathlib import Path
@@ -30,6 +30,9 @@ def _find_pyproject(start: Path) -> Path:
     raise FileNotFoundError(f"No pyproject.toml found above {start}")
 
 
+_DROP = str.maketrans("", "", string.punctuation + string.whitespace)
+
+
 def _docs_url(meta: dict[str, Any]) -> str | None:
     """Return the project's documentation URL from ``[project.urls]``.
 
@@ -38,7 +41,8 @@ def _docs_url(meta: dict[str, Any]) -> str | None:
     ``docs`` and ``DOCUMENTATION`` all count.
     """
     for label, url in meta.get("urls", {}).items():
-        if re.sub(r"[\s_-]", "", label.lower()) in {"documentation", "docs"}:
+        # The packaging spec drops ASCII punctuation and whitespace only.
+        if label.translate(_DROP).lower() in {"documentation", "docs"}:
             return url if url.endswith("/") else url + "/"
     return None
 

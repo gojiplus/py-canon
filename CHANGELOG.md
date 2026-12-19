@@ -9,6 +9,8 @@ not a release of its own.
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-18
+
 ### Added
 
 - Fleet docs sites can be found by search engines. Each page gets a meta
@@ -18,11 +20,19 @@ not a release of its own.
   `sitemap.xml` (`sphinx-sitemap`) and canonical page addresses.
 - The home page's title is `name: description`, not the bare package name.
 - New packages start with Issues and Changelog links, a Development Status
-  classifier, and an empty `keywords` list to fill in, so PyPI shows the links
-  and search has keywords to rank on.
+  classifier, keywords and a Topic classifier, so PyPI shows the links and
+  search has terms to rank on. The template asks for at least 3 keywords
+  (required, no default) and a `Topic ::` classifier (default
+  `Topic :: Scientific/Engineering`), so a generated repo passes
+  `discoverability` from its first commit.
 
 ### Changed
 
+- Fleet CI runs preen 0.14.0, which adds `discoverability`: `ci / lint`
+  fails a package with no description, fewer than 3 keywords, no Topic
+  classifier, no Issues link, or no Documentation link while it has a `docs/`
+  directory. On main, 67 of 68 FLEET repos pass it; recite/anekanta has
+  no Issues link.
 - Fleet CI runs preen 0.13.0. `python-floor` now fails `ci / lint` for any
   repo below `>=3.13` (it was opt-in, and no repo had opted in), and
   `workflows` fails a `ci.yml` caller without a `workflow_dispatch` trigger,

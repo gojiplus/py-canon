@@ -93,7 +93,7 @@ def test_docs_are_findable_by_search_engines(tmp_path: Path) -> None:
         tmp_path,
         '[project]\nname = "demo"\nversion = "1.2.3"\n'
         'description = "Clean messy lists of names"\n'
-        '[project.urls]\nDocumentation = "https://example.github.io/demo"\n',
+        '[project.urls]\nDocumentation = "https://example.com/demo"\n',
     )
     home = (site / "index.html").read_text()
     assert "<title>demo: Clean messy lists of names</title>" in home
@@ -103,11 +103,11 @@ def test_docs_are_findable_by_search_engines(tmp_path: Path) -> None:
     assert "CI badge" not in home.split("<body")[0]
     guide = (site / "guide.html").read_text()
     assert '<meta name="description" content="How to use it.' in guide
-    assert 'property="og:url" content="https://example.github.io/demo/' in home
+    assert 'property="og:url" content="https://example.com/demo/' in home
     sitemap = (site / "sitemap.xml").read_text()
     # One address per page, with no version segment GitHub Pages cannot serve.
-    assert "<loc>https://example.github.io/demo/index.html</loc>" in sitemap
-    assert "<loc>https://example.github.io/demo/guide.html</loc>" in sitemap
+    assert "<loc>https://example.com/demo/index.html</loc>" in sitemap
+    assert "<loc>https://example.com/demo/guide.html</loc>" in sitemap
     assert "1.2.3" not in sitemap
 
 
@@ -120,7 +120,7 @@ def test_docs_without_a_documentation_url_still_build(tmp_path: Path) -> None:
 def test_documentation_url_labels_follow_the_packaging_spec(tmp_path: Path) -> None:
     (tmp_path / "pyproject.toml").write_text(
         '[project]\nname = "x"\nversion = "0.1"\n'
-        '[project.urls]\nHomepage = "https://h.example"\ndocs = "https://d.example/x"\n'
+        '[project.urls]\nHomepage = "https://h.example"\n"Docs!" = "https://d.example/x"\n'
     )
     namespace: dict = {"__file__": str(tmp_path / "conf.py")}
     configure(namespace)
