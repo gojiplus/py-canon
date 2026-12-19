@@ -62,6 +62,13 @@ def _marked_title(readme: Path) -> str | None:
     link targets, emphasis and code ticks are dropped so the title reads as
     plain text.
 
+    Args:
+        readme: The README that pyproject names.
+
+    Returns:
+        The marked line as plain text, or None when the README is absent or
+        carries no markers.
+
     Raises:
         ValueError: A marker is missing, repeated or reversed, or the marked
             section is not one non-blank line.
