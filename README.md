@@ -54,6 +54,25 @@ The shared CI runs pytest with the lockfile and again in a fresh environment
 with the declared runtime minimums. The second run includes every optional
 extra. The workflow input `run-lower-bounds` defaults to `true`.
 
+## Audit a Python package
+
+Run this from the py-canon checkout. Replace the last argument with the
+package's source directory. Omit it to inspect py-canon itself.
+
+```bash
+uv run --locked --extra audit py-canon-audit ../myproject/src
+```
+
+The command reads Python source without editing files. Ruff checks naming
+and unused imports, arguments and locals. Vulture flags potentially unused
+definitions. Pylint reports similar blocks across modules. Review both
+advisory lists before removing anything. A callback registered by name can
+look unused.
+
+Exit status is 0 for a completed audit with no Ruff violations, 1 for Ruff
+violations and 2 for an incomplete audit. See
+[what the audit covers](STANDARD.md#code-quality-audit) for scope and limits.
+
 ## Versioning
 
 `uv version X.Y.Z` updates the `py-canon` package version. A matching

@@ -184,6 +184,26 @@ Ruff's naming rules enforce syntax, not judgment. Reviewers remain responsible
 for clarity and consistency, and a rename is warranted when a name is legal but
 forces the reader to reconstruct its meaning.
 
+### Code quality audit
+
+Use the [optional package audit](README.md#audit-a-python-package) when
+reviewing an existing package. This command runs independently of fleet CI.
+It passes the same `.py` files to each checker, using Ruff's default discovery
+rules. Supply one or more files or directories. Include all production
+modules so cross-module references are visible. An empty selection or a
+checker failure makes the audit incomplete.
+
+| Check | What to review |
+|---|---|
+| Ruff `N`, `F401`, `F811`, `F841`, `F842`, `RUF059`, `ARG` | Naming conventions, unused bindings and redefinitions. These findings set exit status 1. |
+| Vulture at 60% confidence or higher | Advisory. Verify public exports, plugins, framework callbacks and dynamic references before deleting code. |
+| Pylint `R0801` | Advisory. Review similar blocks across modules. Extract a shared function only when the blocks represent the same rule. |
+
+The audit uses fixed tool settings so differences in repository configuration
+do not silently change its coverage. Reviewers still need to check whether
+names convey meaning and units and whether separate implementations can
+drift apart. Existing CI, release and adoption requirements are unchanged.
+
 ## Runtime assets
 
 - Small ordered model metadata such as vocabularies, class labels, feature

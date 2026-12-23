@@ -21,6 +21,7 @@ dependencies = [
 ]
 
 [project.scripts]
+py-canon-audit = "py_canon.code_quality:main"
 py-canon-minimums = "py_canon.lower_bounds:main"
 
 [project.urls]
@@ -28,6 +29,13 @@ Homepage = "https://github.com/gojiplus/py-canon"
 Repository = "https://github.com/gojiplus/py-canon"
 Documentation = "https://github.com/gojiplus/py-canon/tree/main/docs"
 Issues = "https://github.com/gojiplus/py-canon/issues"
+
+[project.optional-dependencies]
+audit = [
+    "pylint>=4.2.1",
+    "ruff>=0.16.2",
+    "vulture>=2.16",
+]
 
 [build-system]
 requires = ["uv_build>=0.12.5,<0.14"]

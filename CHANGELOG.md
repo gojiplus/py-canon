@@ -9,6 +9,12 @@ not a release of its own.
 
 ## [Unreleased]
 
+### Added
+
+- `py-canon-audit` checks Python naming and unused bindings, with advisory
+  reports for potentially unused code and repeated blocks. Install the
+  `audit` extra to run it.
+
 ## [1.9.1] - 2026-12-18
 
 ### Fixed
