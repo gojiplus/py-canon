@@ -27,7 +27,10 @@ def render(path: str) -> str:
 
 
 def test_pages_and_links_have_push_triggers() -> None:
-    docs = yaml.load(render(".github/workflows/docs.yml.jinja"), Loader=yaml.BaseLoader)  # noqa: S506
+    docs = yaml.load(
+        render(".github/workflows/docs.yml.jinja"),
+        Loader=yaml.BaseLoader,  # noqa: S506
+    )
     assert docs["on"]["push"]["branches"] == ["trunk"]
     assert (
         docs["jobs"]["docs"]["with"]["deploy"] == "${{ github.event_name == 'push' }}"
