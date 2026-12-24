@@ -9,6 +9,13 @@ not a release of its own.
 
 ## [Unreleased]
 
+### Changed
+
+- Run Preen 0.15.0 in shared CI and the generated package smoke test.
+  Review tracked root inputs and restore missing Lychee and Furo settings.
+  Projects that deliberately build docs without publishing can set
+  `require_pages = false` in `[tool.preen]`.
+
 ### Added
 
 - Register Call by WAV and document the tracked-file policy for local pins,
