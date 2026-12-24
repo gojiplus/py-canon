@@ -9,6 +9,12 @@ not a release of its own.
 
 ## [Unreleased]
 
+### Added
+
+- Register Call by WAV and document the tracked-file policy for local pins,
+  archives and versioned drafts. Check the template's Pages and Lychee
+  triggers and the Furo stylesheet in a built site.
+
 ## [1.9.1] - 2026-12-18
 
 ### Fixed

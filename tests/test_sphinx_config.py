@@ -62,7 +62,8 @@ def test_configure_builds_real_sphinx_project(tmp_path: Path) -> None:
         text=True,
     )
     assert result.returncode == 0, result.stderr
-    assert (tmp_path / "_site" / "index.html").exists()
+    html = (tmp_path / "_site" / "index.html").read_text(encoding="utf-8")
+    assert "_static/styles/furo.css" in html
 
 
 def _build(tmp_path: Path, pyproject: str) -> Path:
@@ -122,7 +123,8 @@ def test_docs_without_a_documentation_url_still_build(tmp_path: Path) -> None:
 def test_documentation_url_labels_follow_the_packaging_spec(tmp_path: Path) -> None:
     (tmp_path / "pyproject.toml").write_text(
         '[project]\nname = "x"\nversion = "0.1"\n'
-        '[project.urls]\nHomepage = "https://h.example"\n"Docs!" = "https://d.example/x"\n'
+        '[project.urls]\nHomepage = "https://h.example"\n'
+        '"Docs!" = "https://d.example/x"\n'
     )
     namespace: dict = {"__file__": str(tmp_path / "conf.py")}
     configure(namespace)

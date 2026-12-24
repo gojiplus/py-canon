@@ -48,6 +48,7 @@ test = [
     "myst-parser",
     "sphinx-copybutton",
     "pytest-cov>=7.1.0",
+    "jinja2>=3.1",
 ]
 docs = ["sphinx>=8", "furo", "myst-parser", "sphinx-copybutton"]
 

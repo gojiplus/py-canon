@@ -156,6 +156,25 @@ require successful candidate CI before exposing a revision to consumers.
   standard badge row, `.pre-commit-config.yaml`, `.github/dependabot.yml`
   (guarded auto-merge policy).
 
+### Local inputs and tracked files
+
+Keep the following files out of the Git index at the repository root.
+Preen checks staged and committed paths. A local copy may stay on disk.
+
+- Declare Python compatibility in `[project].requires-python`. A developer's
+  `.python-version` selects an interpreter locally. Ignore it in package repos.
+- Keep archives and built distributions (`.zip`, `.tar`, `.tar.gz`, `.tgz`,
+  `.tar.bz2`, `.tar.xz`, `.whl`, `.7z`, `.rar`) out of the root. Publish
+  distribution files as release assets. Put intentional test inputs under
+  `tests/fixtures/` or `examples/`.
+- Keep draft handoffs such as `protocol_v0.2.md` and `design-v2.pdf` local.
+  This rule covers Markdown and PDF names ending in a separator and a
+  v-prefixed numeric version. Put maintained specifications in `docs/`.
+
+Review each finding before removing a path from the index. No automatic
+fix should delete a developer's original. Removing a tracked file from
+the current tree leaves earlier commits intact.
+
 ## Naming
 
 Names should explain the domain concept they hold or the responsibility they
@@ -246,7 +265,12 @@ Every repo's workflows are thin shims calling this repo's reusable workflows:
   repositories without GitHub Code Security must set `run-dependency-review:
   false`; Preen's dependency audit remains enabled.
 - `docs.yml` → sphinx build with `-W` and doctests, deploy to GitHub Pages
-  on default-branch pushes.
+  on default-branch pushes. A successful build alone cannot establish
+  publication. For Pages sites, pass the push condition explicitly to
+  `deploy` (the reusable workflow defaults to false), enable Pages with
+  GitHub Actions, and verify the live home page and API reference.
+  A private project that intentionally builds without publishing should
+  point its Documentation URL at the sources instead of advertising Pages.
 - `release.yml` → tag-driven publish as above.
 
 Repository-bound projects that are deliberately not installable distributions
