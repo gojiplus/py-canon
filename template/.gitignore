@@ -11,3 +11,4 @@ docs/_build/
 docs/generated/
 _site/
 .DS_Store
+/.python-version

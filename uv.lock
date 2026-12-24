@@ -526,6 +526,7 @@ dependencies = [
 [package.dev-dependencies]
 dev = [
     { name = "furo" },
+    { name = "jinja2" },
     { name = "myst-parser" },
     { name = "pyright" },
     { name = "pytest" },
@@ -544,6 +545,7 @@ docs = [
 ]
 test = [
     { name = "furo" },
+    { name = "jinja2" },
     { name = "myst-parser" },
     { name = "pytest" },
     { name = "pytest-cov" },
@@ -563,6 +565,7 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "furo" },
+    { name = "jinja2", specifier = ">=3.1" },
     { name = "myst-parser" },
     { name = "pyright", specifier = ">=1.1.390" },
     { name = "pytest", specifier = ">=8" },
@@ -581,6 +584,7 @@ docs = [
 ]
 test = [
     { name = "furo" },
+    { name = "jinja2", specifier = ">=3.1" },
     { name = "myst-parser" },
     { name = "pytest", specifier = ">=8" },
     { name = "pytest-cov", specifier = ">=7.1.0" },

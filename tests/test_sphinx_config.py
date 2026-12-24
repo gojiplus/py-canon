@@ -62,7 +62,8 @@ def test_configure_builds_real_sphinx_project(tmp_path: Path) -> None:
         text=True,
     )
     assert result.returncode == 0, result.stderr
-    assert (tmp_path / "_site" / "index.html").exists()
+    html = (tmp_path / "_site" / "index.html").read_text(encoding="utf-8")
+    assert "_static/styles/furo.css" in html
 
 
 def _build(tmp_path: Path, pyproject: str) -> Path:
