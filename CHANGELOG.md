@@ -11,11 +11,14 @@ not a release of its own.
 
 ### Changed
 
-- Run Preen 0.16.0 in shared CI and the generated package smoke test.
+- Run Preen 0.16.1 in shared CI and the generated package smoke test.
   Review tracked root inputs and restore missing Furo settings. A missing
   Lychee check, or a vulnerability with no fixed release, does not fail.
+  Any exclusive upper bound on `uv_build` is accepted, so a uv minor release
+  no longer fails Dependabot's update.
   Projects that deliberately build docs without publishing can set
   `require_pages = false` in `[tool.preen]`.
+- The template and py-canon itself build with `uv_build>=0.12.5,<0.15`.
 
 ### Added
 
