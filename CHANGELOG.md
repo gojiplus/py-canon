@@ -505,7 +505,7 @@ not a release of its own.
   workflows, the copier template, and shared Sphinx configuration
   (`py_canon.sphinx`).
 
-[Unreleased]: https://github.com/gojiplus/py-canon/compare/v1.10.0...HEAD
-[1.10.0]: https://github.com/gojiplus/py-canon/compare/v1.9.1...v1.10.0
+[Unreleased]: https://github.com/gojiplus/py-canon/commits/main/
+[1.10.0]: https://github.com/gojiplus/py-canon/pull/174
 [1.0.1]: https://github.com/gojiplus/py-canon/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/gojiplus/py-canon/releases/tag/v1.0.0

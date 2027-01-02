@@ -142,8 +142,8 @@ require successful candidate CI before exposing a revision to consumers.
 
 - `requires-python = ">=3.14"`, **no upper bound**. Enforced: preen's
   `python-floor` check fails `ci / lint` below it.
-- CI tests Python 3.14 and 3.15 by default. A package may select just one
-  of these versions when a dependency limits support.
+- CI tests Python 3.14 and 3.15 by default. A package may select either
+  version on its own.
 - The floor advances roughly yearly (SPEC-0 spirit); advancing it is a change
   to this document + the template.
 
@@ -438,8 +438,7 @@ listed but unmigrated package is never presented as conforming.
 
 `[tool.preen] skip_checks` records that a check is **structurally inapplicable**
 to a repository — py-canon skips `template` and `ci-matrix` because it *is* the
-template, and `covered` caps `requires-python` because spacy ships no cp314
-wheel. Each entry states its reason in a comment beside it, and names what
+template. Each entry states its reason in a comment beside it, and names what
 would make the skip removable.
 
 A skip is not a way to defer work. A check that reports a real defect stays on:
