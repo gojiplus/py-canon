@@ -15,6 +15,8 @@ not a release of its own.
 
 - Require Python 3.14 in py-canon and new packages. Shared CI tests 3.14
   and 3.15 by default. Callers can select just one supported version.
+  Existing packages running strict Preen checks must also raise their
+  minimum to 3.14 to pass lint.
 - Run Preen 0.17.0 in shared CI and the generated package smoke test.
   Review tracked root inputs and restore missing Furo settings. A missing
   Lychee check, or a vulnerability with no fixed release, does not fail.
@@ -26,7 +28,7 @@ not a release of its own.
 
 ### Added
 
-- Register Call by WAV and document the tracked-file policy for local pins,
+- Register Pratfall and Call by WAV and document the tracked-file policy for local pins,
   archives and versioned drafts. Check the template's Pages and Lychee
   triggers and the Furo stylesheet in a built site.
 

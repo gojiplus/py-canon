@@ -142,7 +142,8 @@ require successful candidate CI before exposing a revision to consumers.
 
 - `requires-python = ">=3.14"`, **no upper bound**. Enforced: preen's
   `python-floor` check fails `ci / lint` below it.
-- CI tests the floor and the ceiling (3.14 and 3.15 today).
+- CI tests Python 3.14 and 3.15 by default. A package may select just one
+  of these versions when a dependency limits support.
 - The floor advances roughly yearly (SPEC-0 spirit); advancing it is a change
   to this document + the template.
 

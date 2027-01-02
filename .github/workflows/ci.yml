@@ -107,10 +107,7 @@ jobs:
           # github.com/gojiplus/smoke-pkg, a repo that will never exist.
           # `template` reports drift because the project is generated from an
           # unreleased commit, so its recorded _commit is ahead of the latest
-          # tag. The other checks gate. A change that raises the floor and the
-          # reusable default together fails `ci-matrix` here until the release
-          # moves v1, because the generated ci.yml calls the released @v1;
-          # skip it in that change and restore it after the release.
+          # tag. The other checks gate.
           uvx --python 3.14 --from preen==0.17.0 preen check --strict --skip links --skip template
           echo "template smoke test: full gate green"
 
