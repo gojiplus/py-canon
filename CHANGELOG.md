@@ -9,6 +9,11 @@ not a release of its own.
 
 ## [Unreleased]
 
+### Fixed
+
+- Pin Preen 0.17.1 in shared and local CI so a Furo theme setting alone
+  no longer passes the shared Sphinx configuration check.
+
 ## [1.10.0] - 2027-01-02
 
 ### Changed
