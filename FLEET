@@ -30,6 +30,8 @@ finite-sample/stagecoachml
 finite-sample/streamcal
 finite-sample/tf-inference
 finite-sample/winference
+geosensing/allocator
+geosensing/geo-sampling
 geosensing/geoestimate
 geosensing/streetaqi
 geosensing/venue-sampling
@@ -56,6 +58,7 @@ gojiplus/storecheck
 gojiplus/uijudge-bench
 gojiplus/understudy
 in-rolls/indicate
+in-rolls/naampata
 in-rolls/savitr
 in-rolls/upnaam
 notnews/covered
