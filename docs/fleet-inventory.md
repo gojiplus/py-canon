@@ -1,5 +1,36 @@
 # What is actually in the fleet
 
+## How to check adoption
+
+[FLEET](../FLEET) lists the repositories we monitor. To check a Python package,
+look at the default branch for each of these facts.
+
+1. The Copier answers name py-canon as their source.
+2. The CI workflow calls reusable CI with Preen enabled. Check the revision
+   that the caller uses, especially when the caller pins a commit.
+3. The Sphinx configuration in the docs workflow’s source directory calls
+   `configure(globals())` from `py_canon.sphinx` and keeps the Furo theme.
+4. The package runs the Preen `workflows` check in strict mode. Check the
+   result on the commit under review. A package can build its docs with
+   local settings and still fail this check.
+
+On January 2, 2027, all 71 Python consumers in the survey recorded the
+py-canon source, enabled Preen through shared CI, and used the shared Sphinx
+configuration. Of these, 65 followed `v1` and six pinned a commit. The survey
+excluded py-canon itself and the R project `geosensing/streetaqi`. It measured
+configuration on default branches. Individual CI runs report test results.
+
+[RMCP adopted shared CI](https://github.com/finite-sample/rmcp/pull/177)
+alongside its R and Docker jobs. It removed the workflow exemption described
+in the original survey.
+
+See [the standard](../STANDARD.md#conformance) for the adoption requirements.
+
+## Original migration survey
+
+The counts and decisions below describe the initial survey in 2026. They are
+historical. Use the checks above to determine current adoption.
+
 Phase 3 of moving the Python packages onto py-canon: establish what "all my Python packages"
 means before migrating anything.
 
@@ -52,13 +83,9 @@ build and nothing to publish, so the package standard simply does not apply. **O
 exempt** — an earlier draft called them exemption-tier candidates, which implied they were things
 we had decided not to migrate. They were never migration candidates.
 
-The exemption tier is for a narrower thing: repos that genuinely *are* published packages but
-cannot take the standard. `finite-sample/rmcp` is the case — its CI builds a Docker image and runs
-R integration tests inside it, and the template's `ci.yml` would delete that.
-
-Confirmed 2026-08-18: rmcp stays in FLEET for monitoring and keeps its own CI as the gate. The
-exemption is recorded machine-readably in rmcp's `[tool.preen] skip_checks` (with rationale in
-place), so a stray `preen check` there reports the decision instead of drift.
+The original survey reserved exemptions for repos that genuinely *are* published packages but
+could not take the standard. On August 18, 2026, we kept `finite-sample/rmcp` on its own CI
+because replacing the workflow would have removed its R integration tests in Docker.
 
 ### Five more that are not packages, despite carrying pyproject.toml
 
@@ -106,7 +133,7 @@ Both errors shared a shape: a confident table, internally consistent, wrong. Nei
 re-reading the code. Both were found by checking the output against something already known to be
 true.
 
-## Proposed tiers
+## Tiers proposed in the original survey
 
 | tier | what | count |
 |---|---|--:|
@@ -116,10 +143,10 @@ true.
 | **exempt, with a reason** | published packages the template would break — `rmcp` | 1 known |
 | **out of scope** | scripts, analyses, apps, Actions, and the 5 above | ~220 |
 
-The 32 is the real backlog. Everything else is either already done, a decision about whether a
+The original backlog was 32 packages. Everything else is either already done, a decision about whether a
 thing is meant to be published at all, or not a package.
 
-## Before migrating
+## Original migration plan
 
 1. **Extend `FLEET` to the 47 published packages.** It drives `fleet-health.yml`, which currently
    watches 26 — a list that mixes published and unpublished repos.

@@ -9,6 +9,11 @@ not a release of its own.
 
 ## [Unreleased]
 
+### Changed
+
+- Check source archive headers before uploading release artifacts. New packages
+  use a version of uv_build that writes pax-compatible headers.
+
 ### Fixed
 
 - Pin Preen 0.17.1 in shared and local CI so a Furo theme setting alone
