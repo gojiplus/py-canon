@@ -45,7 +45,7 @@ jobs:
             echo "keeping the interpreter already chosen"
             exit 0
           fi
-          request=$(uv run --no-project --python '>=3.11' --with packaging==26.3 \
+          request=$(uv run --no-project --python '3.14' --with packaging==26.3 \
             python - <<'PY'
           import os
           import tomllib

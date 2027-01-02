@@ -1,5 +1,6 @@
 """Exercise the rendered settings that a new package receives."""
 
+import json
 import tomllib
 from pathlib import Path
 
@@ -23,6 +24,7 @@ def render(path: str) -> str:
         keywords=["one", "two", "three"],
         topic_classifier="Topic :: Scientific/Engineering",
         needs_cli=False,
+        coverage_floor=80,
     )
 
 
@@ -46,7 +48,14 @@ def test_pages_and_links_have_push_triggers() -> None:
 
 def test_package_defaults() -> None:
     config = tomllib.loads(render("pyproject.toml.jinja"))
-    assert config["project"]["requires-python"]
+    assert config["project"]["requires-python"] == ">=3.14"
+    ci = yaml.safe_load(render(".github/workflows/ci.yml.jinja"))
+    versions = json.loads(ci["jobs"]["ci"]["with"]["python-versions"])
+    assert versions == ["3.14", "3.15"]
+    workflow = TEMPLATE.parent / ".github/workflows/reusable-ci.yml"
+    shared = yaml.load(workflow.read_text(), Loader=yaml.BaseLoader)  # noqa: S506
+    default = shared["on"]["workflow_call"]["inputs"]["python-versions"]["default"]
+    assert json.loads(default) == versions
     assert "/.python-version" in (TEMPLATE / ".gitignore").read_text().splitlines()
     assert not (TEMPLATE / ".python-version").exists()
     assert "furo" in config["dependency-groups"]["docs"]

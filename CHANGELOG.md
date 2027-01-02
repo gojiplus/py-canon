@@ -9,9 +9,15 @@ not a release of its own.
 
 ## [Unreleased]
 
+## [1.10.0] - 2027-01-02
+
 ### Changed
 
-- Run Preen 0.16.1 in shared CI and the generated package smoke test.
+- Require Python 3.14 in py-canon and new packages. Shared CI tests 3.14
+  and 3.15 by default. Callers can select just one supported version.
+  Existing packages running strict Preen checks must also raise their
+  minimum to 3.14 to pass lint.
+- Run Preen 0.17.0 in shared CI and the generated package smoke test.
   Review tracked root inputs and restore missing Furo settings. A missing
   Lychee check, or a vulnerability with no fixed release, does not fail.
   Any exclusive upper bound on `uv_build` is accepted, so a uv minor release
@@ -22,7 +28,7 @@ not a release of its own.
 
 ### Added
 
-- Register Call by WAV and document the tracked-file policy for local pins,
+- Register Pratfall and Call by WAV and document the tracked-file policy for local pins,
   archives and versioned drafts. Check the template's Pages and Lychee
   triggers and the Furo stylesheet in a built site.
 
@@ -499,6 +505,7 @@ not a release of its own.
   workflows, the copier template, and shared Sphinx configuration
   (`py_canon.sphinx`).
 
-[Unreleased]: https://github.com/gojiplus/py-canon/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/gojiplus/py-canon/commits/main/
+[1.10.0]: https://github.com/gojiplus/py-canon/pull/174
 [1.0.1]: https://github.com/gojiplus/py-canon/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/gojiplus/py-canon/releases/tag/v1.0.0
