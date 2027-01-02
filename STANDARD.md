@@ -434,6 +434,11 @@ Copier answers, uses the shared workflow and Sphinx layers, and passes
 `preen check --strict`. The inventory must report those facts separately so a
 listed but unmigrated package is never presented as conforming.
 
+In the active Sphinx configuration, call `configure(globals())` from
+`py_canon.sphinx`. Add project-specific extensions afterward. Preen
+checks for the call because a standalone Furo theme setting omits the other
+shared defaults. The docs workflow separately tests the resulting build.
+
 ### Skipping a check
 
 `[tool.preen] skip_checks` records that a check is **structurally inapplicable**
