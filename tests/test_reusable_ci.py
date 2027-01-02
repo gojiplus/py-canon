@@ -5,6 +5,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import venv
 from pathlib import Path
 
@@ -13,6 +14,33 @@ import yaml
 
 WORKFLOW = Path(__file__).parents[1] / ".github/workflows/reusable-ci.yml"
 RELEASE_WORKFLOW = Path(__file__).parents[1] / ".github/workflows/reusable-release.yml"
+
+
+@pytest.mark.parametrize(
+    ("fmt", "valid"),
+    [(tarfile.PAX_FORMAT, True), (tarfile.GNU_FORMAT, False)],
+)
+def test_release_checks_archive_headers(tmp_path: Path, fmt: int, valid: bool) -> None:
+    """Run the release step on an archive with a long path."""
+    steps = yaml.safe_load(RELEASE_WORKFLOW.read_text())["jobs"]["build"]["steps"]
+    check = next(s for s in steps if s.get("name") == "Check source archive headers")
+    upload = next(s for s in steps if "actions/upload-artifact@" in s.get("uses", ""))
+    assert steps.index(check) < steps.index(upload)
+    assert check["shell"] == "python"
+    dist = tmp_path / "dist"
+    dist.mkdir()
+    with tarfile.open(dist / "demo-1.tar.gz", "w:gz", format=fmt) as archive:
+        archive.addfile(tarfile.TarInfo("demo-1/" + "x" * 120))
+    result = subprocess.run(  # noqa: S603 - runs the checked-in release step.
+        [sys.executable, "-c", check["run"]],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert (result.returncode == 0) == valid, result.stderr
+    if not valid:
+        assert "non-POSIX header" in result.stderr
 
 
 def test_ci_syncs_only_the_canonical_dev_group() -> None:

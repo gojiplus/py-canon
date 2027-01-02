@@ -209,6 +209,30 @@ jobs:
           echo "interpreter request: ${request:-none}"
       - name: Build distributions
         run: uv build
+      - name: Check source archive headers
+        shell: python
+        run: |
+          import gzip
+          import tarfile
+          from pathlib import Path
+
+          archives = list(Path("dist").glob("*.tar.gz"))
+          if not archives:
+              raise SystemExit("Missing source distribution")
+          for archive in archives:
+              # tarfile accepts GNU headers. Read the magic bytes separately,
+              # moving forward so gzip never has to restart decompression.
+              with tarfile.open(archive, "r:gz") as source, gzip.open(archive) as raw:
+                  for member in source:
+                      # A long name can have an extension before the file header.
+                      for offset in sorted({member.offset, member.offset_data - 512}):
+                          raw.seek(offset + 257)
+                          if raw.read(8) != tarfile.POSIX_MAGIC:
+                              raise SystemExit(
+                                  f"{archive}: non-POSIX header for {member.name!r}. "
+                                  "Upgrade the build backend to produce pax archives. "
+                                  "https://docs.pypi.org/archives/"
+                              )
       - name: Verify release version
         if: startsWith(github.ref, 'refs/tags/v')
         run: |
