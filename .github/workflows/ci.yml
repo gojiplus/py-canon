@@ -108,7 +108,7 @@ jobs:
           # `template` reports drift because the project is generated from an
           # unreleased commit, so its recorded _commit is ahead of the latest
           # tag. The other checks gate.
-          uvx --python 3.14 --from preen==0.17.1 preen check --strict --skip links --skip template
+          uvx --refresh-package preen --python 3.14 --from preen==0.17.1 preen check --strict --skip links --skip template
           echo "template smoke test: full gate green"
 
   promote:
