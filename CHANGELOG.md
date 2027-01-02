@@ -9,9 +9,13 @@ not a release of its own.
 
 ## [Unreleased]
 
+## [1.10.0] - 2027-01-02
+
 ### Changed
 
-- Run Preen 0.16.1 in shared CI and the generated package smoke test.
+- Require Python 3.14 in py-canon and new packages. Shared CI tests 3.14
+  and 3.15 by default. Callers can select just one supported version.
+- Run Preen 0.17.0 in shared CI and the generated package smoke test.
   Review tracked root inputs and restore missing Furo settings. A missing
   Lychee check, or a vulnerability with no fixed release, does not fail.
   Any exclusive upper bound on `uv_build` is accepted, so a uv minor release
@@ -499,6 +503,7 @@ not a release of its own.
   workflows, the copier template, and shared Sphinx configuration
   (`py_canon.sphinx`).
 
-[Unreleased]: https://github.com/gojiplus/py-canon/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/gojiplus/py-canon/compare/v1.10.0...HEAD
+[1.10.0]: https://github.com/gojiplus/py-canon/compare/v1.9.1...v1.10.0
 [1.0.1]: https://github.com/gojiplus/py-canon/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/gojiplus/py-canon/releases/tag/v1.0.0

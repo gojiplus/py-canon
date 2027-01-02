@@ -257,7 +257,7 @@ def python_floor(pyproject: pathlib.Path) -> tuple[int, int]:
     for minor in range(8, 30):
         if any(Version(f"3.{minor}.{patch}") in spec for patch in range(40)):
             return (3, minor)
-    return (3, 13)
+    return (3, 14)
 
 
 def enable_lower_bounds(ci: pathlib.Path) -> bool:

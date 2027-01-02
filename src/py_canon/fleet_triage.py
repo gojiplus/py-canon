@@ -682,7 +682,7 @@ def scan(fleet: list[str], previous_body: str = "") -> list[RepoStatus]:
                 )
             )
             runs = [run for page in pages for run in page["workflow_runs"]]
-        except (GhError, json.JSONDecodeError):
+        except GhError, json.JSONDecodeError:
             red.append(RepoStatus(repo=repo, conclusion="inaccessible"))
             continue
         groups: dict[tuple, list[dict]] = {}

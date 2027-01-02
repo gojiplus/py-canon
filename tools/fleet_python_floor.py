@@ -26,30 +26,13 @@ import subprocess
 import sys
 import tempfile
 
-OLD, NEW = "3.12", "3.13"
-BRANCH = "fleet/python-floor-313"
-TITLE = "Require Python 3.13, the fleet floor"
-BODY = f"""STANDARD.md and the py-canon template declare
-`requires-python = ">={NEW}"` from py-canon 1.5.0; this repo still said
-`>={OLD}`. The reusable CI now tests {NEW} and 3.14, and every fleet package
-already passed on 3.14 before the move.
-
-Mechanical edit from `tools/fleet_python_floor.py` in gojiplus/py-canon:
-`requires-python`, ruff `target-version`, the `{OLD}` classifier, pyright
-`pythonVersion` where set, the CI `python-versions` matrix where it named
-{OLD}, and `uv lock`. Nothing hand-written; CI is the gate. If something here
-is wrong for this repo, the fix belongs in the tool.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
+OLD, NEW = "3.13", "3.14"
+BRANCH = "fleet/python-floor-314"
+TITLE = f"Require Python {NEW}, the fleet floor"
+BODY = f"""Raise the minimum Python version from {OLD} to {NEW}.
+Check the package metadata, lockfile, and CI against the new minimum.
 """
-MESSAGE = f"""{TITLE}
-
-STANDARD.md and the template declare requires-python >={NEW} from py-canon
-1.5.0; this repo said >={OLD}. Mechanical edit from
-tools/fleet_python_floor.py in gojiplus/py-canon; CI decides.
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-"""
+MESSAGE = TITLE
 
 PYPROJECT_EDITS = [
     (re.compile(rf'(requires-python\s*=\s*")>={re.escape(OLD)}\b'), rf"\g<1>>={NEW}"),
